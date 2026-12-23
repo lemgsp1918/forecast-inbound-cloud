@@ -1,0 +1,9 @@
+{
+  "projeto": "4TAX-INBOUND-SAP B1 E CLOUD - PRODUTO",
+  "time": "4TAX-INBOUND-SAP B1 E CLOUD - PRODUTO Team",
+  "inicio_calendario": "2026-10-01",
+  "atividades": ["Development", "Desenvolvimento", "Backend", "Back-end", "Back", "Frontend", "Front-end", "Front"],
+  "horas_por_dia_reserva": 12,
+  "sprints_projetadas": 14,
+  "feriados": ["2026-12-25", "2027-01-01", "2027-03-26", "2027-04-21", "2027-09-07"]
+}
