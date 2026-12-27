@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-27T17:55:31-03:00",
+ "atualizado_em": "2026-12-27T18:52:57-03:00",
  "demandas": [
   {
    "ID": "17263",
@@ -80,7 +80,7 @@
    "Horas": "171",
    "Fonte das horas": "Tasks incompletas",
    "Horas das Tasks": "171",
-   "Horas feitas": "18",
+   "Horas feitas": "161",
    "Macro Back": "",
    "Macro Front": "",
    "Macro ABAP": "",
@@ -103,7 +103,7 @@
    "Horas": "58",
    "Fonte das horas": "Tasks incompletas",
    "Horas das Tasks": "58",
-   "Horas feitas": "118",
+   "Horas feitas": "148",
    "Macro Back": "",
    "Macro Front": "",
    "Macro ABAP": "",
@@ -669,32 +669,38 @@
    {
     "Sprint": "VIC.26.10.1",
     "Horas": 141.0,
-    "Capacidade": 96.0
+    "Capacidade": 96.0,
+    "Horas em Épicos": 85.0
    },
    {
     "Sprint": "VIC.26.10.2",
     "Horas": 104.0,
-    "Capacidade": 108.0
+    "Capacidade": 108.0,
+    "Horas em Épicos": 80.0
    },
    {
     "Sprint": "VIC.26.11.1",
     "Horas": 57.0,
-    "Capacidade": 108.0
+    "Capacidade": 108.0,
+    "Horas em Épicos": 33.0
    },
    {
     "Sprint": "VIC.26.11.2",
     "Horas": 137.0,
-    "Capacidade": 108.0
+    "Capacidade": 108.0,
+    "Horas em Épicos": 71.0
    },
    {
     "Sprint": "VIC.26.12.1",
     "Horas": 72.0,
-    "Capacidade": 108.0
+    "Capacidade": 108.0,
+    "Horas em Épicos": 18.0
    }
   ],
   "mais_fracas": [
    "VIC.26.11.1",
    "VIC.26.12.1"
-  ]
+  ],
+  "em_epicos": 0.5616
  }
 }
