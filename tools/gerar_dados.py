@@ -24,6 +24,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
@@ -39,6 +40,8 @@ COLUNAS = ["ID", "Work Item Type", "Title", "State", "Ordem de Planejamento", "F
            "Horas das Tasks", "Horas feitas", "Macro Back", "Macro Front", "Macro ABAP", "Tasks abertas", "Tasks sem horas",
            "Itens sem Tasks", "Start Date", "Decisão Produto",
            "Impedimento", "Motivo do Impedimento", "Closed Date"]
+COLUNAS_ANTERIOR = ["ID", "Work Item Type", "Title", "State", "Ordem de Planejamento", "Fonte da ordem", "Horas", "Start Date",
+                    "Decisão Produto"]
 FONTES = ("Tasks", "Macro e Tasks", "Tasks incompletas", "Estimativa Macro")
 ORIGENS = ("Azure DevOps", "Datas do Azure DevOps, última Capacity", "Sprint projetada")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
@@ -268,6 +271,36 @@ def data_pt(s):
     return datetime.strptime(s, "%d/%m/%Y").date()
 
 
+def leitura_anterior(agora, dias=7):
+    """Última leitura publicada com pelo menos `dias` dias; sem ela, a última do dia mais antigo. None sem histórico."""
+    def git(*args):
+        return subprocess.run(["git", "-C", os.path.dirname(PASTA), *args], capture_output=True, text=True, encoding="utf-8",
+                              timeout=30, check=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+    try:
+        achada, limite = None, agora.date() - timedelta(days=dias)
+        for commit in git("log", "--format=%H", "--", "dados.json").split():
+            d = json.loads(git("show", f"{commit}:dados.json"))
+            dia = datetime.fromisoformat(d["atualizado_em"]).astimezone(BRT).date()
+            if dia < agora.date() and (achada is None or dia < achada[0]):
+                achada = (dia, d)
+            if dia <= limite:
+                break
+        if not achada:
+            return None
+        dia, d = achada
+        return {
+            "atualizado_em": d["atualizado_em"],
+            "demandas": [{c: x.get(c, "") for c in COLUNAS_ANTERIOR} for x in d["demandas"]],
+            "calendario": [{c: s[c] for c in ("Sprint", "Data início", "Data fim", "Capacidade (h)")}
+                           for s in d["calendario"] if data_pt(s["Data fim"]) >= dia],
+            "ausencias": d["ausencias"],
+            "feriados": d["feriados"],
+        }
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:
+        print(f"AVISO: sem comparação com a semana anterior: {type(e).__name__}", file=sys.stderr)
+        return None
+
+
 def validar(novo, antes=None):
     """Usada aqui e pela tarefa que publica no GitHub."""
     if EMAIL.search(json.dumps(novo, ensure_ascii=False)):
@@ -296,6 +329,9 @@ def validar(novo, antes=None):
         raise Erro("ritmo das sprints fora do esperado")
     if novo.get("ritmo") and not 0 <= novo["ritmo"].get("em_epicos", 0) <= 1:
         raise Erro("horas em Épicos fora do esperado")
+    ant = novo.get("anterior")
+    if ant and (not ant["demandas"] or not ant["calendario"] or datetime.fromisoformat(ant["atualizado_em"]) >= quando):
+        raise Erro("leitura anterior fora do esperado")
     if antes and len(ds) < 0.7 * len(antes["demandas"]):
         raise Erro(f"só {len(ds)} Épicos; antes eram {len(antes['demandas'])}")
 
@@ -334,6 +370,7 @@ def main():
         "feriados": CFG["feriados"],
         "ritmo": ritmo(ent.get("horas_por_sprint", {}), cal, ent.get("horas_em_epicos")),
     }
+    novo["anterior"] = leitura_anterior(agora)
     validar(novo, antes)
     saida = a.saida or a.dados
     with open(saida + ".tmp", "w", encoding="utf-8", newline="\n") as f:
@@ -354,7 +391,8 @@ def main():
         "sem_horas": [d["ID"] for d in abertos if not d["Horas"]],
         "sprints_sem_capacity": sem_capacity, "atividades_ignoradas": ignoradas,
         "ultima_sprint_do_azure": [s["Sprint"] for s in cal if s["Origem"] != ORIGENS[2]][-1],
-        "ausencias": novo["ausencias"], "ritmo": novo["ritmo"]}, ensure_ascii=False, indent=1))
+        "ausencias": novo["ausencias"], "ritmo": novo["ritmo"],
+        "comparado_com": novo["anterior"] and novo["anterior"]["atualizado_em"]}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

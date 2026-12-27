@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-27T18:52:57-03:00",
+ "atualizado_em": "2026-12-27T19:15:21-03:00",
  "demandas": [
   {
    "ID": "17263",
@@ -432,7 +432,7 @@
    "Roadmap": "Próximo",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Datas do Azure DevOps, última Capacity"
+   "Origem": "Azure DevOps"
   },
   {
    "Sprint": "VIC.27.1.2",
@@ -441,7 +441,7 @@
    "Roadmap": "Próximo",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Datas do Azure DevOps, última Capacity"
+   "Origem": "Azure DevOps"
   },
   {
    "Sprint": "VIC.27.2.1",
@@ -450,7 +450,7 @@
    "Roadmap": "Próximo",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Datas do Azure DevOps, última Capacity"
+   "Origem": "Azure DevOps"
   },
   {
    "Sprint": "VIC.27.2.2",
@@ -459,183 +459,381 @@
    "Roadmap": "Próximo",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Datas do Azure DevOps, última Capacity"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 01/03/27",
+   "Sprint": "VIC.27.3.1",
    "Data início": "01/03/2027",
    "Data fim": "11/03/2027",
    "Roadmap": "Próximo",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 15/03/27",
+   "Sprint": "VIC.27.3.2",
    "Data início": "15/03/2027",
    "Data fim": "25/03/2027",
    "Roadmap": "Próximo",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 29/03/27",
+   "Sprint": "VIC.27.3.3",
    "Data início": "29/03/2027",
    "Data fim": "08/04/2027",
    "Roadmap": "Próximo",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 12/04/27",
+   "Sprint": "VIC.27.4.1",
    "Data início": "12/04/2027",
    "Data fim": "22/04/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 26/04/27",
+   "Sprint": "VIC.27.4.2",
    "Data início": "26/04/2027",
    "Data fim": "06/05/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 10/05/27",
+   "Sprint": "VIC.27.5.1",
    "Data início": "10/05/2027",
    "Data fim": "20/05/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 24/05/27",
+   "Sprint": "VIC.27.5.2",
    "Data início": "24/05/2027",
    "Data fim": "03/06/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 07/06/27",
+   "Sprint": "VIC.27.6.1",
    "Data início": "07/06/2027",
    "Data fim": "17/06/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 21/06/27",
+   "Sprint": "VIC.27.6.2",
    "Data início": "21/06/2027",
    "Data fim": "01/07/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 05/07/27",
+   "Sprint": "VIC.27.7.1",
    "Data início": "05/07/2027",
    "Data fim": "15/07/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 19/07/27",
+   "Sprint": "VIC.27.7.2",
    "Data início": "19/07/2027",
    "Data fim": "29/07/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 02/08/27",
+   "Sprint": "VIC.27.8.1",
    "Data início": "02/08/2027",
    "Data fim": "12/08/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 16/08/27",
+   "Sprint": "VIC.27.8.2",
    "Data início": "16/08/2027",
    "Data fim": "26/08/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 30/08/27",
+   "Sprint": "VIC.27.8.3",
    "Data início": "30/08/2027",
    "Data fim": "09/09/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 13/09/27",
+   "Sprint": "VIC.27.9.1",
    "Data início": "13/09/2027",
    "Data fim": "23/09/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 27/09/27",
+   "Sprint": "VIC.27.9.2",
    "Data início": "27/09/2027",
    "Data fim": "07/10/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 11/10/27",
+   "Sprint": "VIC.27.10.1",
    "Data início": "11/10/2027",
    "Data fim": "21/10/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 25/10/27",
+   "Sprint": "VIC.27.10.2",
    "Data início": "25/10/2027",
    "Data fim": "04/11/2027",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
-   "Origem": "Sprint projetada"
+   "Origem": "Azure DevOps"
   },
   {
-   "Sprint": "Projetada 08/11/27",
+   "Sprint": "VIC.27.11.1",
    "Data início": "08/11/2027",
    "Data fim": "18/11/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Azure DevOps"
+  },
+  {
+   "Sprint": "VIC.27.11.2",
+   "Data início": "22/11/2027",
+   "Data fim": "02/12/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Azure DevOps"
+  },
+  {
+   "Sprint": "VIC.27.12.1",
+   "Data início": "06/12/2027",
+   "Data fim": "16/12/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Azure DevOps"
+  },
+  {
+   "Sprint": "VIC.27.12.2",
+   "Data início": "20/12/2027",
+   "Data fim": "30/12/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Azure DevOps"
+  },
+  {
+   "Sprint": "Projetada 03/01/28",
+   "Data início": "03/01/2028",
+   "Data fim": "13/01/2028",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
    "Origem": "Sprint projetada"
   },
   {
-   "Sprint": "Projetada 22/11/27",
-   "Data início": "22/11/2027",
-   "Data fim": "02/12/2027",
+   "Sprint": "Projetada 17/01/28",
+   "Data início": "17/01/2028",
+   "Data fim": "27/01/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 31/01/28",
+   "Data início": "31/01/2028",
+   "Data fim": "10/02/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 14/02/28",
+   "Data início": "14/02/2028",
+   "Data fim": "24/02/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 28/02/28",
+   "Data início": "28/02/2028",
+   "Data fim": "09/03/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 13/03/28",
+   "Data início": "13/03/2028",
+   "Data fim": "23/03/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 27/03/28",
+   "Data início": "27/03/2028",
+   "Data fim": "06/04/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 10/04/28",
+   "Data início": "10/04/2028",
+   "Data fim": "20/04/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 24/04/28",
+   "Data início": "24/04/2028",
+   "Data fim": "04/05/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 08/05/28",
+   "Data início": "08/05/2028",
+   "Data fim": "18/05/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 22/05/28",
+   "Data início": "22/05/2028",
+   "Data fim": "01/06/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 05/06/28",
+   "Data início": "05/06/2028",
+   "Data fim": "15/06/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 19/06/28",
+   "Data início": "19/06/2028",
+   "Data fim": "29/06/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 03/07/28",
+   "Data início": "03/07/2028",
+   "Data fim": "13/07/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 17/07/28",
+   "Data início": "17/07/2028",
+   "Data fim": "27/07/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 31/07/28",
+   "Data início": "31/07/2028",
+   "Data fim": "10/08/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 14/08/28",
+   "Data início": "14/08/2028",
+   "Data fim": "24/08/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 28/08/28",
+   "Data início": "28/08/2028",
+   "Data fim": "07/09/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 11/09/28",
+   "Data início": "11/09/2028",
+   "Data fim": "21/09/2028",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 25/09/28",
+   "Data início": "25/09/2028",
+   "Data fim": "05/10/2028",
    "Roadmap": "Futuro",
    "Capacidade (h)": "108",
    "Horas por dia": "12",
@@ -702,5 +900,316 @@
    "VIC.26.12.1"
   ],
   "em_epicos": 0.5616
+ },
+ "anterior": {
+  "atualizado_em": "2026-12-22T22:38:23-03:00",
+  "demandas": [
+   {
+    "ID": "17263",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – Monitor de Documentos",
+    "State": "In Progress",
+    "Ordem de Planejamento": "7",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "40",
+    "Start Date": "",
+    "Decisão Produto": "Aprovada"
+   },
+   {
+    "ID": "17860",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-B1/CLOUD - Separação dos ADD-ONS (Inbound x 4Unity)",
+    "State": "Done",
+    "Ordem de Planejamento": "",
+    "Fonte da ordem": "",
+    "Horas": "",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "17861",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – Relatório de Retorno SEFAZ",
+    "State": "Done",
+    "Ordem de Planejamento": "",
+    "Fonte da ordem": "",
+    "Horas": "",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "17862",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – Monitor de Triagem",
+    "State": "In Progress",
+    "Ordem de Planejamento": "8",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "171",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "17991",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD - SERVIÇO DE E-MAIL",
+    "State": "In Progress",
+    "Ordem de Planejamento": "9",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "58",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "17995",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – Escalonamento de JOBS",
+    "State": "Done",
+    "Ordem de Planejamento": "",
+    "Fonte da ordem": "",
+    "Horas": "0",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "21117",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – Atividades da Plataforma Orbit/Arquitetura/4Unity",
+    "State": "In Progress",
+    "Ordem de Planejamento": "10",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "49",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "30170",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD - Consulta dados Cadastrais de Empresas (SIMPLES NACIONAL)",
+    "State": "Done",
+    "Ordem de Planejamento": "",
+    "Fonte da ordem": "",
+    "Horas": "0",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "40125",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – VIN Vinculação do documento fiscal ao pedido",
+    "State": "New",
+    "Ordem de Planejamento": "2",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "60",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "40126",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – DET Catálogo de processos e determinação",
+    "State": "New",
+    "Ordem de Planejamento": "3",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "106.5",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "40127",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – VAL Validação fiscal e tratamento de divergência",
+    "State": "New",
+    "Ordem de Planejamento": "4",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "66.5",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "40128",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – Execução das etapas — processo Compra de bens de consumo",
+    "State": "New",
+    "Ordem de Planejamento": "5",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "281",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "40130",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – ESC Integração de escrita com o ERP",
+    "State": "New",
+    "Ordem de Planejamento": "6",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "40512",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – Recepção de dados do ERP e cópia local",
+    "State": "New",
+    "Ordem de Planejamento": "11",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "40594",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – PED Extração de pedidos do XML e consulta novo serviço de Pedidos de compra",
+    "State": "New",
+    "Ordem de Planejamento": "12",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "111",
+    "Start Date": "",
+    "Decisão Produto": ""
+   },
+   {
+    "ID": "42583",
+    "Work Item Type": "Epic",
+    "Title": "SEIDOR-4TAX-INBOUND-CLOUD – Nota Técnica SEFAZ/ADN",
+    "State": "New",
+    "Ordem de Planejamento": "1",
+    "Fonte da ordem": "Posição no board",
+    "Horas": "10",
+    "Start Date": "",
+    "Decisão Produto": ""
+   }
+  ],
+  "calendario": [
+   {
+    "Sprint": "VIC.26.12.2",
+    "Data início": "21/12/2026",
+    "Data fim": "31/12/2026",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "VIC.27.1.1",
+    "Data início": "04/01/2027",
+    "Data fim": "14/01/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "VIC.27.1.2",
+    "Data início": "18/01/2027",
+    "Data fim": "28/01/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "VIC.27.2.1",
+    "Data início": "01/02/2027",
+    "Data fim": "11/02/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "VIC.27.2.2",
+    "Data início": "15/02/2027",
+    "Data fim": "25/02/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 01/03/27",
+    "Data início": "01/03/2027",
+    "Data fim": "11/03/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 15/03/27",
+    "Data início": "15/03/2027",
+    "Data fim": "25/03/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 29/03/27",
+    "Data início": "29/03/2027",
+    "Data fim": "08/04/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 12/04/27",
+    "Data início": "12/04/2027",
+    "Data fim": "22/04/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 26/04/27",
+    "Data início": "26/04/2027",
+    "Data fim": "06/05/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 10/05/27",
+    "Data início": "10/05/2027",
+    "Data fim": "20/05/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 24/05/27",
+    "Data início": "24/05/2027",
+    "Data fim": "03/06/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 07/06/27",
+    "Data início": "07/06/2027",
+    "Data fim": "17/06/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 21/06/27",
+    "Data início": "21/06/2027",
+    "Data fim": "01/07/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 05/07/27",
+    "Data início": "05/07/2027",
+    "Data fim": "15/07/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 19/07/27",
+    "Data início": "19/07/2027",
+    "Data fim": "29/07/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 02/08/27",
+    "Data início": "02/08/2027",
+    "Data fim": "12/08/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 16/08/27",
+    "Data início": "16/08/2027",
+    "Data fim": "26/08/2027",
+    "Capacidade (h)": "108"
+   },
+   {
+    "Sprint": "Projetada 30/08/27",
+    "Data início": "30/08/2027",
+    "Data fim": "09/09/2027",
+    "Capacidade (h)": "108"
+   }
+  ],
+  "ausencias": [
+   {
+    "Início": "2026-12-28",
+    "Fim": "2026-12-31",
+    "Horas": 6
+   }
+  ],
+  "feriados": [
+   "2026-12-25",
+   "2027-01-01",
+   "2027-03-26",
+   "2027-04-21",
+   "2027-09-07"
+  ]
  }
 }
