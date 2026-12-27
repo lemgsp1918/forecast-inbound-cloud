@@ -24,6 +24,8 @@ Azure DevOps → rotina do Claude → dados.json (este repositório) → página
 - Prioridade: Ordem de Planejamento do Épico; os que não têm vêm depois, na ordem do board.
 - Capacidade: horas por dia da Capacity de cada sprint, no Azure DevOps. Sprint sem Capacity repete a última cadastrada.
 - Depois da última sprint cadastrada, o calendário segue com sprints projetadas no mesmo ritmo de duas semanas.
+- Previsão conservadora: mesma conta, com a capacidade reduzida ao ritmo das duas sprints mais fracas entre as cinco últimas
+  encerradas (horas feitas em todas as Tasks e Bugs do time ÷ capacidade). Parâmetros em `tools/forecast.json`.
 - Férias: "Days off" da Capacity. Descontam as horas da própria pessoa e são publicadas só como horas, sem nomes.
 - O repositório é público: só os Épicos são publicados. E-mails são removidos, e termos a esconder vão em `ocultar`, no
   `entrada.json` (formato no início de `tools/gerar_dados.py`).

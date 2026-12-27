@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-27T17:42:54-03:00",
+ "atualizado_em": "2026-12-27T17:55:31-03:00",
  "demandas": [
   {
    "ID": "17263",
@@ -586,6 +586,60 @@
    "Capacidade (h)": "108",
    "Horas por dia": "12",
    "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 13/09/27",
+   "Data início": "13/09/2027",
+   "Data fim": "23/09/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 27/09/27",
+   "Data início": "27/09/2027",
+   "Data fim": "07/10/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 11/10/27",
+   "Data início": "11/10/2027",
+   "Data fim": "21/10/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 25/10/27",
+   "Data início": "25/10/2027",
+   "Data fim": "04/11/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 08/11/27",
+   "Data início": "08/11/2027",
+   "Data fim": "18/11/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
+  },
+  {
+   "Sprint": "Projetada 22/11/27",
+   "Data início": "22/11/2027",
+   "Data fim": "02/12/2027",
+   "Roadmap": "Futuro",
+   "Capacidade (h)": "108",
+   "Horas por dia": "12",
+   "Origem": "Sprint projetada"
   }
  ],
  "ausencias": [
@@ -598,8 +652,49 @@
  "feriados": [
   "2026-12-25",
   "2027-01-01",
+  "2027-02-08",
+  "2027-02-09",
   "2027-03-26",
   "2027-04-21",
-  "2027-09-07"
- ]
+  "2027-05-27",
+  "2027-09-07",
+  "2027-10-12",
+  "2027-11-02",
+  "2027-11-15",
+  "2027-12-25"
+ ],
+ "ritmo": {
+  "fator": 0.5972,
+  "sprints": [
+   {
+    "Sprint": "VIC.26.10.1",
+    "Horas": 141.0,
+    "Capacidade": 96.0
+   },
+   {
+    "Sprint": "VIC.26.10.2",
+    "Horas": 104.0,
+    "Capacidade": 108.0
+   },
+   {
+    "Sprint": "VIC.26.11.1",
+    "Horas": 57.0,
+    "Capacidade": 108.0
+   },
+   {
+    "Sprint": "VIC.26.11.2",
+    "Horas": 137.0,
+    "Capacidade": 108.0
+   },
+   {
+    "Sprint": "VIC.26.12.1",
+    "Horas": 72.0,
+    "Capacidade": 108.0
+   }
+  ],
+  "mais_fracas": [
+   "VIC.26.11.1",
+   "VIC.26.12.1"
+  ]
+ }
 }

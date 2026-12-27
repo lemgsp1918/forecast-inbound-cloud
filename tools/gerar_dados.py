@@ -15,6 +15,7 @@ entrada.json (caminhos relativos à pasta do próprio entrada.json):
   "itens": ["lote1.txt", ...],             saídas brutas de wit_work_item get_batch; IDs repetidos entre lotes são aceitos
   "iteracoes": "iteracoes.txt",            JSON de work list_team_iterations, a partir de inicio_calendario
   "capacidades": {"<id da sprint>": "cap1.txt"},  saídas brutas de work get_team_capacity; sprint sem capacity fica de fora
+  "horas_por_sprint": {"<nome da sprint>": 57},  horas feitas pelo time nas últimas sprints encerradas (opcional)
   "ocultar": ["Nome de cliente"]           termos trocados por [cliente] nos textos (opcional)
 }
 """
@@ -234,6 +235,17 @@ def calendario(iteracoes, capacidades, antes, hoje):
     return linhas, folgas, sem_capacity, sorted(ignoradas)
 
 
+def ritmo(horas_por_sprint, cal):
+    """Parte da capacidade que o time realizou nas sprints encerradas mais fracas; dá a previsão conservadora."""
+    capacidade = {s["Sprint"]: float(s["Capacidade (h)"]) for s in cal}
+    sprints = [{"Sprint": n, "Horas": round(h, 2), "Capacidade": capacidade[n]} for n, h in horas_por_sprint.items() if n in capacidade]
+    fracas = sorted(sprints, key=lambda s: s["Horas"] / s["Capacidade"])[:CFG["sprints_mais_fracas"]]
+    fator = sum(s["Horas"] for s in fracas) / sum(s["Capacidade"] for s in fracas) if fracas else 0
+    if not fator:
+        return None  # sem histórico, a página mostra só a previsão normal
+    return {"fator": min(1, round(fator, 4)), "sprints": sprints, "mais_fracas": [s["Sprint"] for s in fracas]}
+
+
 def ausencias(folgas):
     """Horas ausentes por dia, em períodos, sem identificar pessoas."""
     linhas = []
@@ -274,6 +286,8 @@ def validar(novo, antes=None):
     for a in novo["ausencias"]:
         if set(a) != {"Início", "Fim", "Horas"} or not a["Horas"] > 0:
             raise Erro("ausência em formato inesperado")
+    if novo.get("ritmo") and not 0 < novo["ritmo"]["fator"] <= 1:
+        raise Erro("ritmo das sprints fora do esperado")
     if antes and len(ds) < 0.7 * len(antes["demandas"]):
         raise Erro(f"só {len(ds)} Épicos; antes eram {len(antes['demandas'])}")
 
@@ -310,6 +324,7 @@ def main():
         "calendario": cal,
         "ausencias": ausencias(folgas),
         "feriados": CFG["feriados"],
+        "ritmo": ritmo(ent.get("horas_por_sprint", {}), cal),
     }
     validar(novo, antes)
     saida = a.saida or a.dados
@@ -331,7 +346,7 @@ def main():
         "sem_horas": [d["ID"] for d in abertos if not d["Horas"]],
         "sprints_sem_capacity": sem_capacity, "atividades_ignoradas": ignoradas,
         "ultima_sprint_do_azure": [s["Sprint"] for s in cal if s["Origem"] != ORIGENS[2]][-1],
-        "ausencias": novo["ausencias"]}, ensure_ascii=False, indent=1))
+        "ausencias": novo["ausencias"], "ritmo": novo["ritmo"]}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
