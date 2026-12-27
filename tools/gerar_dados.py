@@ -3,7 +3,8 @@
 
 Uso: python tools/gerar_dados.py entrada.json [--dados dados.json] [--saida dados.json]
 
-As horas de cada Épico são a soma das horas restantes das Tasks e Bugs abertos abaixo dele. Só os Épicos são publicados:
+As horas de cada Épico são as horas restantes das Tasks e Bugs abertos abaixo dele. Enquanto houver algo sem horas, vale a
+Estimativa Macro (Back + Front) menos as horas feitas, se for maior. Só os Épicos são publicados:
 Features, PBIs e Tasks entram apenas nos totais. O cálculo do forecast é feito pela página. Nada é gravado se alguma
 validação falhar.
 
@@ -33,8 +34,10 @@ AGENDA, COMUM = "Microsoft.VSTS.Scheduling.", "Microsoft.VSTS.Common."
 TAREFAS = {"Task", "Bug"}
 FECHADOS = {"concluido", "concluida", "done", "closed", "removed", "removido", "reprovado"}
 COLUNAS = ["ID", "Work Item Type", "Title", "State", "Ordem de Planejamento", "Fonte da ordem", "Horas", "Fonte das horas",
-           "Horas feitas", "Itens com horas", "Itens abertos", "Tasks abertas", "Start Date", "Decisão Produto",
+           "Horas das Tasks", "Horas feitas", "Macro Back", "Macro Front", "Macro ABAP", "Tasks abertas", "Tasks sem horas",
+           "Itens sem Tasks", "Start Date", "Decisão Produto",
            "Impedimento", "Motivo do Impedimento", "Closed Date"]
+FONTES = ("Tasks", "Macro e Tasks", "Tasks incompletas", "Estimativa Macro")
 ORIGENS = ("Azure DevOps", "Datas do Azure DevOps, última Capacity", "Sprint projetada")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
@@ -98,25 +101,35 @@ def arvore(bruto):
 
 
 def horas_do_epico(descendentes, itens, filhos):
-    """Horas restantes e quantos itens (o pai direto das Tasks) têm alguma hora."""
-    total = feitas = abertas = 0
-    grupos = {}
+    """Horas das Tasks e Bugs abertos, horas já feitas e o que ainda falta estimar."""
+    r = {"restantes": 0, "feitas": 0, "tasks": 0, "tasks_sem_horas": 0, "itens_sem_tasks": 0}
     for i in descendentes:
         f = itens[i]
         aberto = norm(f["System.State"]) not in FECHADOS
         if f["System.WorkItemType"] in TAREFAS:
-            feitas += f.get(AGENDA + "CompletedWork") or 0
+            feitas, resta, estimativa = (f.get(AGENDA + c) for c in ("CompletedWork", "RemainingWork", "OriginalEstimate"))
+            r["feitas"] += feitas or 0
             if not aberto:
                 continue
-            abertas += 1
-            h = f.get(AGENDA + "RemainingWork")
-            if h is None:  # ainda sem apontamento: vale a estimativa
-                h = f.get(AGENDA + "OriginalEstimate")
-            total += h or 0
-            grupos[f["System.Parent"]] = grupos.get(f["System.Parent"], False) or h is not None
+            r["tasks"] += 1
+            r["restantes"] += (estimativa if resta is None else resta) or 0  # sem apontamento, vale a estimativa
+            r["tasks_sem_horas"] += not (feitas or resta or estimativa)
         elif aberto and not filhos.get(i):  # PBI ou Feature ainda não detalhado
-            grupos.setdefault(i, False)
-    return total, feitas, abertas, grupos
+            r["itens_sem_tasks"] += 1
+    return r
+
+
+def horas_do_forecast(h, macro):
+    """(horas restantes ou None, fonte). A Estimativa Macro só deixa de valer quando tudo abaixo do Épico tem horas."""
+    completo = not h["tasks_sem_horas"] and not h["itens_sem_tasks"]
+    tem_horas = h["tasks"] > h["tasks_sem_horas"]
+    if completo and (tem_horas or h["feitas"]):
+        return h["restantes"], FONTES[0]
+    saldo = macro - h["feitas"] if macro else 0
+    horas = max(h["restantes"], saldo)
+    if horas <= 0:  # ainda há trabalho, mas nenhuma hora para prever
+        return None, ""
+    return horas, FONTES[3] if not tem_horas else FONTES[1] if macro else FONTES[2]
 
 
 def epicos(pais, itens, ocultar):
@@ -133,20 +146,19 @@ def epicos(pais, itens, ocultar):
     abertos, linhas = [], {}
     for e in filhos[None]:
         f = itens[e]
-        total, feitas, abertas, grupos = horas_do_epico(list(descendentes(e)), itens, filhos)
-        macro, com_horas = numero(f.get("Custom.EstimativaMacro")), sum(grupos.values())
-        if com_horas or (abertas == 0 and not grupos and feitas):
-            horas, fonte = f"{round(total, 2):g}", "Tasks"
-        elif macro:
-            horas, fonte = f"{macro:g}", "Estimativa Macro"
-        else:
-            horas, fonte = "", ""
+        h = horas_do_epico(list(descendentes(e)), itens, filhos)
+        back, front, abap = (numero(f.get(c)) for c in ("Custom.MacroBack", "Custom.MacroFront", "Custom.EstimativaMacro"))
+        macro = (back or 0) + (front or 0)
+        horas, fonte = horas_do_forecast(h, macro)
+        num = lambda v: f"{round(v, 2):g}" if v else ""
         texto = lambda c: EMAIL.sub("[e-mail]", limpar(re.sub(r"\s+", " ", str(f.get(c) or "")).strip()))
         linhas[e] = {
             "ID": str(e), "Work Item Type": "Epic", "Title": texto("System.Title"), "State": f["System.State"],
-            "Ordem de Planejamento": "", "Fonte da ordem": "", "Horas": horas, "Fonte das horas": fonte,
-            "Horas feitas": f"{round(feitas, 2):g}", "Itens com horas": str(com_horas), "Itens abertos": str(len(grupos)),
-            "Tasks abertas": str(abertas), "Start Date": data_br(f.get(AGENDA + "StartDate")),
+            "Ordem de Planejamento": "", "Fonte da ordem": "", "Horas": "" if horas is None else f"{round(horas, 2):g}", "Fonte das horas": fonte,
+            "Horas das Tasks": f"{round(h['restantes'], 2):g}", "Horas feitas": f"{round(h['feitas'], 2):g}",
+            "Macro Back": num(back), "Macro Front": num(front), "Macro ABAP": num(abap),
+            "Tasks abertas": str(h["tasks"]), "Tasks sem horas": str(h["tasks_sem_horas"]),
+            "Itens sem Tasks": str(h["itens_sem_tasks"]), "Start Date": data_br(f.get(AGENDA + "StartDate")),
             "Decisão Produto": texto("Custom.d9cae60e-f507-4ff7-bb70-429dcf2e6b5d"),
             "Impedimento": "1" if f.get("Custom.Impedimento") else "0",
             "Motivo do Impedimento": texto("Custom.MotivodoImpediento"), "Closed Date": data_br(f.get(COMUM + "ClosedDate"))}
@@ -315,7 +327,7 @@ def main():
         "novos": sorted(ids - set(velhos), key=int) if antes else "primeira execução",
         "sairam": sorted(set(velhos) - ids, key=int),
         "mudaram_de_estado": mudou("State"), "mudaram_as_horas": mudou("Horas"),
-        "na_fila": [f"{d['Ordem de Planejamento']}. #{d['ID']} {d['Horas'] or 'sem'} h ({d['Itens com horas']}/{d['Itens abertos']} itens com horas)" for d in abertos],
+        "na_fila": [f"{d['Ordem de Planejamento']}. #{d['ID']} {d['Horas'] or 'sem'} h ({d['Fonte das horas'] or 'sem fonte'}; {d['Tasks sem horas']} de {d['Tasks abertas']} Tasks sem horas)" for d in abertos],
         "sem_horas": [d["ID"] for d in abertos if not d["Horas"]],
         "sprints_sem_capacity": sem_capacity, "atividades_ignoradas": ignoradas,
         "ultima_sprint_do_azure": [s["Sprint"] for s in cal if s["Origem"] != ORIGENS[2]][-1],

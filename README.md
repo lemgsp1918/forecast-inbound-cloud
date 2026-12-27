@@ -16,8 +16,11 @@ Azure DevOps → rotina do Claude → dados.json (este repositório) → página
 
 ## Regras
 
-- Horas do Épico: Remaining Work das Tasks e Bugs abertos abaixo dele; sem Remaining Work, a Original Estimate. Se nenhuma
-  Task tiver horas, vale a Estimativa Macro do Épico. Sem nenhuma das duas, o Épico fica sem data.
+- Horas das Tasks: Remaining Work das Tasks e Bugs abertos abaixo do Épico; sem Remaining Work, a Original Estimate.
+- Macro: Macro Back + Macro Front do Épico, menos as horas já feitas. O campo Estimativa Macro é a de ABAP: aparece à parte e
+  não consome a capacidade.
+- Horas do Épico: tudo com horas, valem as Tasks (confiança Alta); parte com horas, o maior entre Macro e Tasks (Média);
+  nenhuma Task com horas, a Macro (Baixa); parte com horas e sem Macro, as Tasks, com alerta (Baixa). Sem nada, sem data.
 - Prioridade: Ordem de Planejamento do Épico; os que não têm vêm depois, na ordem do board.
 - Capacidade: horas por dia da Capacity de cada sprint, no Azure DevOps. Sprint sem Capacity repete a última cadastrada.
 - Depois da última sprint cadastrada, o calendário segue com sprints projetadas no mesmo ritmo de duas semanas.
