@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-23T08:02:40-03:00",
+ "atualizado_em": "2026-12-27T12:09:41-03:00",
  "demandas": [
   {
    "ID": "17263",
@@ -293,12 +293,12 @@
    "State": "New",
    "Ordem de Planejamento": "1",
    "Fonte da ordem": "Posição no board",
-   "Horas": "10",
-   "Fonte das horas": "Tasks",
+   "Horas": "",
+   "Fonte das horas": "",
    "Horas feitas": "10",
-   "Itens com horas": "2",
-   "Itens abertos": "3",
-   "Tasks abertas": "2",
+   "Itens com horas": "0",
+   "Itens abertos": "1",
+   "Tasks abertas": "0",
    "Start Date": "",
    "Decisão Produto": "",
    "Impedimento": "0",
@@ -528,7 +528,7 @@
   {
    "Início": "2026-12-28",
    "Fim": "2026-12-31",
-   "Horas": 6
+   "Horas": 6.0
   }
  ],
  "feriados": [
