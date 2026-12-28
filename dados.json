@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-28T10:25:01-03:00",
+ "atualizado_em": "2026-12-28T11:25:01-03:00",
  "demandas": [
   {
    "ID": "17263",
@@ -356,13 +356,13 @@
    "Horas": "",
    "Fonte das horas": "",
    "Horas das Tasks": "0",
-   "Horas feitas": "10",
+   "Horas feitas": "20",
    "Macro Back": "",
    "Macro Front": "",
    "Macro ABAP": "",
-   "Tasks abertas": "0",
-   "Tasks sem horas": "0",
-   "Itens sem Tasks": "2",
+   "Tasks abertas": "1",
+   "Tasks sem horas": "1",
+   "Itens sem Tasks": "1",
    "Start Date": "",
    "Decisão Produto": "",
    "Impedimento": "0",
