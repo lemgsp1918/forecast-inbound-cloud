@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T13:28:49-03:00",
+ "atualizado_em": "2026-12-30T14:25:01-03:00",
  "demandas": [
   {
    "ID": "17263",
@@ -146,10 +146,10 @@
    "State": "In Progress",
    "Ordem de Planejamento": "4",
    "Fonte da ordem": "Ordem de Planejamento",
-   "Horas": "39",
+   "Horas": "38.52",
    "Fonte das horas": "Tasks incompletas",
-   "Horas das Tasks": "39",
-   "Horas feitas": "28",
+   "Horas das Tasks": "38.52",
+   "Horas feitas": "28.48",
    "Macro Back": "",
    "Macro Front": "",
    "Macro ABAP": "",
