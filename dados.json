@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T15:25:01-03:00",
+ "atualizado_em": "2026-12-30T16:25:02-03:00",
  "demandas": [
   {
    "ID": "17263",
@@ -149,7 +149,7 @@
    "Horas": "38.52",
    "Fonte das horas": "Tasks incompletas",
    "Horas das Tasks": "38.52",
-   "Horas feitas": "28.48",
+   "Horas feitas": "34.48",
    "Macro Back": "",
    "Macro Front": "",
    "Macro ABAP": "",
